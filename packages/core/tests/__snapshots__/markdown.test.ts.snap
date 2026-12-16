@@ -1,0 +1,97 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`canonical markdown > is stable for attachment 1`] = `
+"![Foto de prueba](attachment:01a25775-cbe7-7659-8209-8087e0d69658)
+
+[archivo](attachment:01a25775-cbe7-7659-8209-8087e0d69658)"
+`;
+
+exports[`canonical markdown > is stable for breaks 1`] = `
+"línea uno\\
+línea dos\\
+línea tres
+
+---"
+`;
+
+exports[`canonical markdown > is stable for code 1`] = `
+"\`\`\`ts
+const a = "<b>";
+\`\`\`
+
+\`\`\`
+tilde
+\`\`\`
+
+\`\`\`
+indentado
+\`\`\`"
+`;
+
+exports[`canonical markdown > is stable for dialog 1`] = `
+"1. Primero
+
+   \`\`\`sh
+   ls
+   \`\`\`
+2. Segundo"
+`;
+
+exports[`canonical markdown > is stable for emoji 1`] = `"Listo ✅ 👩‍💻 🇨🇱 ❤️ 1️⃣"`;
+
+exports[`canonical markdown > is stable for equality 1`] = `"si a == b y c == d; i++ y j++."`;
+
+exports[`canonical markdown > is stable for headings 1`] = `
+"# Título
+
+## Sub
+
+### Tres"
+`;
+
+exports[`canonical markdown > is stable for htmlInCode 1`] = `"Un \`<div>\` y \`<!-- x -->\`, y 5 < 6 & más."`;
+
+exports[`canonical markdown > is stable for inline 1`] = `"Usa \`resume_note\`, *cursiva*, **negrita**, ~~tachado~~ y \\~aprox\\~ 3*4*5 y snake_case_name."`;
+
+exports[`canonical markdown > is stable for links 1`] = `"[sitio](https://example.com/a_b?x=1\\&y=2) <https://example.com> <https://example.com/x_y> correo <a@example.com>"`;
+
+exports[`canonical markdown > is stable for lists 1`] = `
+"- uno
+- dos
+  - hijo
+  - otro
+
+1. a
+2. b"
+`;
+
+exports[`canonical markdown > is stable for loose 1`] = `
+"- uno
+
+- dos
+
+  párrafo del dos"
+`;
+
+exports[`canonical markdown > is stable for quote 1`] = `
+"> cita
+> continúa
+>
+> - lista"
+`;
+
+exports[`canonical markdown > is stable for reference 1`] = `"Mira [esto](https://example.com)."`;
+
+exports[`canonical markdown > is stable for shell 1`] = `"Corre \`grep "[[x]]" a==b\` y luego $HOME, $5 y $10."`;
+
+exports[`canonical markdown > is stable for table 1`] = `
+"| a | b |
+| :- | -: |
+| 1 | dos \\| tres |"
+`;
+
+exports[`canonical markdown > is stable for tasks 1`] = `
+"- [ ] abierta
+- [x] lista
+- normal"
+`;

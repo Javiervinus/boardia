@@ -1,0 +1,14 @@
+[Unit]
+Description=Task board server
+After=network-online.target
+
+[Service]
+EnvironmentFile=%h/.config/task-board/server.env
+ExecStart=/usr/bin/env node %h/boardia/apps/server/src/main.ts serve
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

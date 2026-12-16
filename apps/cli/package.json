@@ -1,0 +1,8 @@
+{
+  "name": "@task-board/cli",
+  "version": "0.17.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/main.ts" },
+  "dependencies": { "@task-board/core": "workspace:*", "@task-board/connectors": "workspace:*", "commander": "15.1.0" }
+}

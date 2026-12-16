@@ -1,0 +1,6 @@
+{
+  "productName": "Boardia, prueba",
+  "mainBinaryName": "boardia-lab",
+  "identifier": "dev.taskboard.lab",
+  "build": { "frontendDist": "../../../packages/ui-web/dist-lab" }
+}

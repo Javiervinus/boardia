@@ -1,0 +1,8 @@
+{
+  "name": "Boardia",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#ecedea",
+  "theme_color": "#ecedea",
+  "icons": [{ "src": "icon.svg", "type": "image/svg+xml", "sizes": "any" }]
+}

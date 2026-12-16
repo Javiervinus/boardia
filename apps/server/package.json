@@ -1,0 +1,8 @@
+{
+  "name": "@task-board/server",
+  "version": "0.17.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": { "@task-board/connectors": "workspace:*", "@task-board/core": "workspace:*", "@task-board/db": "workspace:*", "@hono/node-server": "2.1.11", "age-encryption": "0.3.1", "hono": "~4.13.24", "tar-stream": "3.3.0" }
+}

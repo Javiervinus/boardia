@@ -1,0 +1,13 @@
+{
+  "name": "@task-board/desktop",
+  "version": "0.17.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "tauri": "tauri",
+    "build": "tauri build --no-bundle",
+    "build:mac": "tauri build --bundles app",
+    "build:windows": "tauri build --no-bundle --runner cargo-xwin --target x86_64-pc-windows-msvc"
+  },
+  "devDependencies": { "@tauri-apps/cli": "2.13.0" }
+}

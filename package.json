@@ -1,0 +1,32 @@
+{
+  "name": "boardia",
+  "version": "0.17.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@10.11.1",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit && pnpm --filter @task-board/ui-web typecheck",
+    "ui": "pnpm --filter @task-board/ui-web dev",
+    "ui:build": "pnpm --filter @task-board/ui-web build",
+    "test": "vitest run",
+    "check": "pnpm typecheck && pnpm test",
+    "server": "node apps/server/src/main.ts",
+    "cli": "node apps/cli/src/main.ts",
+    "cli:install": "node scripts/install-cli.ts",
+    "cli:build": "node scripts/build-cli.ts",
+    "server:build": "pnpm ui:build && node scripts/build-server.ts",
+    "test:bundle": "pnpm ui:build && node scripts/build-server.ts --test && TASKBOARD_BUNDLE=1 vitest run apps/server",
+    "skill:build": "node scripts/build-skill.ts"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "@types/tar-stream": "^3.1.4",
+    "rolldown": "1.4.0",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

@@ -1,0 +1,6 @@
+[Unit]
+Description=Send recent commits to the task board
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/env node %h/boardia/apps/cli/src/main.ts collect

@@ -1,0 +1,681 @@
+/* «Vida»: the same row family as the work, with the date first as a small calendar chip. No new background and no new
+   color: the date gives it its character, and red is only for what is overdue. */
+
+/* The last block of «Cómo va», under the work, with a line above. */
+.v-sec {
+  position: relative;
+  margin: 30px 0 4px;
+  padding-top: 12px;
+}
+.v-sec::before {
+  content: '';
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 0;
+  height: 1px;
+  background: var(--line);
+}
+.v-sec [hidden] {
+  display: none !important;
+}
+/* Anywhere else the row stays in view at the foot of the sidebar, under «Proyecto nuevo»: always the same door, in the same place. */
+.v-sec[data-mode^='nav'] {
+  position: sticky;
+  z-index: 2;
+  bottom: -12px;
+  margin: 0 0 -12px;
+  padding: 8px 0 10px;
+  background: var(--win);
+}
+#side:has(> .v-sec[data-mode^='nav']) > .side-foot {
+  bottom: 42px;
+  margin-bottom: 0;
+}
+.v-hic {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 26px;
+  margin-right: 3px;
+  color: var(--text2);
+}
+.v-hic .i {
+  width: 16px;
+  height: 16px;
+}
+
+/* A long folder name keeps its room: the folder's actions float over the end of the name, as in Finder. */
+#side h3 .r-do {
+  position: absolute;
+  right: 6px;
+  top: calc(50% + 2px);
+  transform: translateY(-50%);
+  margin: 0;
+  padding-left: 16px;
+  background: linear-gradient(90deg, transparent, var(--win) 16px);
+}
+
+/* The status line talks about the work: inside Vida it keeps its place, empty. */
+[data-at='life'] #status > * {
+  visibility: hidden;
+}
+
+/* Header: «Vida ›» and the eye. */
+.v-head {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 34px;
+  padding: 4px 2px 0 10px;
+}
+.v-h {
+  display: flex;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+.v-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 28px;
+  padding: 0 6px 0 4px;
+  border-radius: 8px;
+  font-weight: 600;
+  color: var(--text);
+}
+.v-title .i {
+  width: 12px;
+  height: 12px;
+  color: var(--text3);
+  transition: transform var(--short) var(--ease-out);
+}
+.v-title:hover {
+  background: var(--hover);
+}
+.v-title:hover .i {
+  transform: translateX(2px);
+}
+.v-grow {
+  flex: 1;
+}
+.v-eye {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 15px;
+  color: var(--text2);
+}
+.v-eye .i {
+  width: 16px;
+  height: 16px;
+}
+.v-eye:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+/* Capture: one field for what and when. The date it understood shows as a chip inside, before saving. */
+.v-cap {
+  margin: 2px 0 6px;
+}
+.v-add {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding-right: 6px;
+  border-radius: 11px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.v-add:focus-within {
+  box-shadow: inset 0 0 0 1.5px var(--text);
+}
+.v-plus {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  margin: 0 10px;
+  color: var(--text2);
+}
+.v-plus .i {
+  width: 16px;
+  height: 16px;
+}
+.v-in {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  outline: 0;
+}
+.v-in::placeholder {
+  color: var(--text2);
+  opacity: 1;
+}
+.v-when {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 3px 0 9px;
+  border-radius: 13px;
+  background: var(--sunk);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 560;
+  white-space: nowrap;
+}
+.v-when > .i {
+  width: 13px;
+  height: 13px;
+  color: var(--text2);
+}
+.v-when button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  color: var(--text2);
+}
+.v-when button::after {
+  content: '';
+  position: absolute;
+  inset: -8px -6px;
+}
+.v-when button .i {
+  width: 11px;
+  height: 11px;
+}
+.v-when button:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+/* The first time: the agents see Vida for now. The same small gray line as the hour, under it. */
+.v-warn {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 7px 0 2px;
+  padding: 0 8px 0 44px;
+  color: var(--text2);
+  font-size: 12.5px;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.v-warn .i {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  margin-top: 2px;
+}
+.v-hour {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 7px 0 2px;
+  padding-left: 44px;
+  color: var(--text2);
+  font-size: 12.5px;
+}
+.v-hour .i {
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+
+/* Rows: circle, date chip, title with its line, the project in gray (not for the first one), and «···» on hover. */
+.v-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.v-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 24px 34px minmax(0, 1fr) auto 28px;
+  align-items: center;
+  gap: 0 10px;
+  min-height: 50px;
+  padding: 6px 4px 6px 10px;
+  border-radius: 11px;
+}
+.v-row:hover,
+.v-row:focus-within {
+  background: var(--hover);
+}
+.v-tick {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 12px;
+  color: var(--text2);
+}
+.v-tick .i {
+  width: 19px;
+  height: 19px;
+}
+.v-tick::after {
+  content: '';
+  position: absolute;
+  inset: -10px -9px;
+}
+.v-tick:hover,
+.done .v-tick,
+.going .v-tick {
+  color: var(--text);
+}
+.v-chip {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  width: 34px;
+  height: 36px;
+  border-radius: 9px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--edge);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.v-chip small {
+  font-size: 9.5px;
+  font-weight: 650;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text2);
+}
+.v-chip b {
+  margin-top: 3px;
+  font-size: 15px;
+  font-weight: 640;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.v-chip.now {
+  background: var(--solid);
+  box-shadow: none;
+}
+.v-chip.now :is(small, b) {
+  color: var(--on-solid);
+}
+.v-chip.late {
+  box-shadow: inset 0 0 0 1.5px var(--late);
+}
+.v-chip.late :is(small, b) {
+  color: var(--late);
+}
+.v-chip.none {
+  background: none;
+  box-shadow: none;
+  border: 1px dashed var(--edge);
+  place-items: center;
+  color: var(--text2);
+}
+.v-chip.none .i {
+  width: 15px;
+  height: 15px;
+}
+.done .v-chip {
+  background: none;
+}
+.done .v-chip b {
+  color: var(--text2);
+}
+.v-txt {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+}
+.v-t {
+  display: inline-block;
+  max-width: 100%;
+  align-self: flex-start;
+  font-size: 14px;
+  line-height: 19px;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: linear-gradient(currentColor, currentColor) 0 56% / 0 1.5px no-repeat;
+  transition:
+    background-size 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    color 200ms ease-out;
+}
+.v-t .dot {
+  margin-left: 6px;
+  vertical-align: 2px;
+}
+.going .v-t {
+  background-size: 100% 1.5px;
+  color: var(--text2);
+}
+.done .v-t {
+  color: var(--text2);
+  text-decoration: line-through;
+  text-decoration-color: var(--text3);
+}
+.v-m {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  font-size: 12.5px;
+  line-height: 17px;
+  color: var(--text2);
+}
+.v-m > span {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.v-m .i {
+  flex: none;
+  width: 13px;
+  height: 13px;
+}
+.v-m.late {
+  color: var(--late);
+  font-weight: 520;
+}
+.v-why {
+  width: min(100%, 300px);
+  height: 26px;
+  margin: 2px 0 0 -6px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1.5px var(--text);
+  color: var(--text);
+  font: inherit;
+  font-size: 12.5px;
+  outline: 0;
+}
+.v-why::placeholder {
+  color: var(--text2);
+  opacity: 1;
+}
+.v-p {
+  font-size: 12.5px;
+  color: var(--text2);
+  white-space: nowrap;
+}
+.v-dots {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 14px;
+  color: var(--text2);
+  opacity: 0;
+}
+.v-row:is(:hover, :focus-within) .v-dots,
+.v-dots[aria-expanded='true'],
+.v-dots:focus-visible {
+  opacity: 1;
+}
+.v-dots:hover {
+  background: var(--sunk);
+  color: var(--text);
+}
+.going .v-dots {
+  opacity: 0;
+}
+
+/* Lines that tell the state: nothing pending, all done today, «Y 3 más». */
+.v-none,
+.v-all {
+  margin: 0;
+  padding: 9px 10px 6px 44px;
+  color: var(--text2);
+  font-size: 13px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.v-all b {
+  color: var(--text);
+  font-weight: 600;
+}
+.v-more button {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 32px;
+  padding: 0 10px 0 44px;
+  border-radius: 9px;
+  color: var(--text2);
+  font-size: 12.5px;
+  font-weight: 560;
+}
+.v-more button .i {
+  width: 12px;
+  height: 12px;
+}
+.v-more button:hover {
+  color: var(--text);
+}
+
+/* Hidden: one line, no count and no titles. */
+.v-off {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 34px;
+  margin: 0;
+  padding: 4px 10px 0;
+  color: var(--text2);
+  font-size: 13px;
+}
+.v-off-t {
+  display: inline-flex;
+  align-items: center;
+}
+.v-off-t .i {
+  width: 15px;
+  height: 15px;
+  margin: 0 13.5px 0 4.5px;
+}
+.v-off button {
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px var(--edge);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 560;
+}
+.v-off button:hover {
+  background: var(--hover);
+}
+
+/* Outside «Cómo va»: one row at the foot of the sidebar opens the list. */
+.v-side {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  height: 36px;
+  padding: 0 10px 0 6px;
+  border-radius: 9px;
+  color: var(--text);
+}
+.v-side:hover {
+  background: var(--hover);
+}
+.v-side[aria-current='page'] {
+  background: var(--card);
+}
+.v-tile {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  box-shadow: inset 0 0 0 1px var(--edge);
+  color: var(--text2);
+}
+.v-tile .i {
+  width: 14px;
+  height: 14px;
+}
+.v-sn {
+  font-size: 14px;
+  white-space: nowrap;
+}
+.v-sc {
+  margin-left: auto;
+  color: var(--text2);
+  font-size: 12.5px;
+}
+.v-side.off {
+  color: var(--text2);
+}
+.v-side.off .v-tile {
+  box-shadow: none;
+}
+/* Narrow: only the icons are left. */
+@media (max-width: 1100px) {
+  #window:not([data-at='home']) .v-side {
+    width: 44px;
+    padding: 0 10px;
+  }
+  #window:not([data-at='home']) :is(.v-sn, .v-sc) {
+    display: none;
+  }
+  #window:not([data-at='home']) .v-sec::before {
+    left: 6px;
+    right: auto;
+    width: 32px;
+  }
+}
+
+/* The page: the whole list, by date. */
+#life.on {
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.v-page {
+  max-width: 720px;
+  padding: 16px 32px 64px 24px;
+}
+.v-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0 0 16px 8px;
+}
+.v-top h1 {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.12;
+  font-weight: var(--w0);
+  letter-spacing: -0.026em;
+  outline: 0;
+}
+.v-sub {
+  margin: 4px 0 0;
+  color: var(--text2);
+  font-size: 14px;
+}
+.v-acts {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-top: 4px;
+}
+.v-page .v-cap {
+  margin-bottom: 4px;
+}
+.v-g {
+  margin-top: 18px;
+}
+.v-gh {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  margin: 0;
+  padding: 0 10px 0 44px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+.v-gh .num {
+  color: var(--text2);
+  font-weight: 450;
+}
+.v-g[data-g='late'] .v-gh {
+  color: var(--late);
+}
+.v-gdone .v-gh {
+  padding-left: 0;
+}
+.v-gdone .v-gh button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 10px 0 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  color: var(--text2);
+}
+.v-gdone .v-gh button:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+.v-gdone .ch {
+  width: 12px;
+  height: 12px;
+  margin: 0 9px 0 0;
+  transform: rotate(-90deg);
+  transition: transform var(--short) var(--ease-out);
+}
+.v-gdone [aria-expanded='true'] .ch {
+  transform: none;
+}
+
+/* Touch: 44 px targets. */
+@media (pointer: coarse) {
+  .v-eye {
+    width: 44px;
+    height: 44px;
+    border-radius: 22px;
+  }
+  .v-title {
+    height: 44px;
+  }
+  .v-dots {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v-t,
+  .v-title .i,
+  .v-gdone .ch {
+    transition: none;
+  }
+}
+[data-motion='less'] :is(.v-t, .v-title .i, .v-gdone .ch) {
+  transition: none;
+}

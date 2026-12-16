@@ -1,0 +1,9 @@
+[Unit]
+Description=Send recent commits to the task board every ten minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=10min
+
+[Install]
+WantedBy=timers.target

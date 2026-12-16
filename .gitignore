@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+.env*
+*.log
+/data/
+/.local/
+*.tbk
+*.age
+dist-lab/
+dist-try/
+target/
+apps/desktop/src-tauri/gen/
+apps/desktop/src-tauri/binaries/
